@@ -17,7 +17,8 @@ import org.junit.runner.RunWith
 
 /**
  * Automated tests for Profiles functionality
- * Covers all scenarios from the assessment requirements
+ *
+ * Covers scenarios from the assessment requirements
  */
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)

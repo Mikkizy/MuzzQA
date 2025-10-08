@@ -22,7 +22,8 @@ import org.junit.runner.RunWith
 
 /**
  * Automated tests for Login functionality
- * Covers all scenarios from the assessment requirements
+ *
+ * Covers scenarios from the assessment requirements
  *
  * Tests are locale-independent using test tags and semantic properties
  */
