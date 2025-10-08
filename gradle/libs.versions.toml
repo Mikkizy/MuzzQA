@@ -22,6 +22,7 @@ jUnit = "4.13.2"
 mockitoCore = "5.17.0"
 mockitoKotlin =  "3.2.0"
 mockitoKotlin2 = "2.2.0"
+runner = "1.7.0"
 truth = "1.1.4"
 androidTestJUnit = "1.2.1"
 androidxCoreTest = "1.6.2"
@@ -52,8 +53,12 @@ room = "2.7.1"
 
 #Logging
 timber = "5.0.1"
+uiautomator = "2.3.0"
 
 [libraries]
+androidx-rules = { module = "androidx.test:rules", version.ref = "runner" }
+androidx-runner-v170 = { module = "androidx.test:runner", version.ref = "runner" }
+androidx-uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
 kotlin-collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version.ref = "kotlinCollectionsImmutable" }
 androidx-core = { group = "androidx.core", name = "core-ktx", version.ref = "androidxCore" }
 hilt = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }

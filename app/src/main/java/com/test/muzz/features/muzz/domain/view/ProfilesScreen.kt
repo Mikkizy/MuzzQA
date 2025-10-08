@@ -28,7 +28,8 @@ fun ProfilesScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(16.dp)
+                .testTag("profiles_screen"),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             // Top bar
@@ -99,6 +100,7 @@ fun ProfilesScreen(
                         onClick = { viewModel.pass() },
                         modifier = Modifier
                             .weight(1f)
+                            .testTag("pass_button")
                             .semantics { contentDescription = "Pass Profile" }
                     ) { Text("Pass") }
 
@@ -106,6 +108,7 @@ fun ProfilesScreen(
                         onClick = { viewModel.like() },
                         modifier = Modifier
                             .weight(1f)
+                            .testTag("like_button")
                             .semantics { contentDescription = "Like Profile" }
                     ) { Text("Like") }
                 }
@@ -169,7 +172,10 @@ private fun FinishedState(liked: Int, passed: Int, onReset: () -> Unit) {
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(8.dp))
-        Text("Liked: $liked • Passed: $passed")
+        Text(
+            modifier = Modifier.testTag("likes_counter"),
+            text = "Liked: $liked • Passed: $passed"
+        )
         Spacer(Modifier.height(16.dp))
         Button(
             onClick = onReset,
@@ -187,7 +193,8 @@ private fun ErrorState(message: String, onRetry: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            "Oops: $message",
+            modifier = Modifier.testTag("error_message"),
+            text = "Oops: $message",
             style = MaterialTheme.typography.titleMedium,
             textAlign = TextAlign.Center
         )

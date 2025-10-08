@@ -48,4 +48,7 @@ dependencies {
 
     androidTestImplementation(libs.bundles.testUi)
     kaptAndroidTest(libs.hilt.android.compiler)
+    androidTestImplementation(libs.androidx.runner.v170)
+    androidTestImplementation(libs.androidx.rules)
+    androidTestImplementation(libs.androidx.uiautomator)
 }
