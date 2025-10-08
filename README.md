@@ -1,93 +1,149 @@
-# Muzz QA Technical Test
-## Congratulations, you have reached the next stage which is a technical test.
-##### Please create your own repo and share the solution with us.
+# Test Execution Report - Muzz Dating App QA Assessment
 
-### Description
-Let’s start!
+**Tester:** Miracle Ukaka
 
-We are in the middle of the sprint and the following tasks were just moved to the QA testing column on our board, Manual team have tested and now want Automation to automate the following scenarios:
+**Date:** 2025-10-06
 
-##
-### 1 - As a user I want to log in to the app
+**Test Environment:** Samsung Galaxy A54 (Android 15)
 
-Given - The user opens the app for the first time (when not logged in yet)
+**Build Version:** Version 1.0.0
 
-Then - The login screen with user name and password entries and login button is displayed
+---
 
-#### Scenario 2 - User login failed
+## Executive Summary
 
-Given - The user provided wrong user name and/or password
+| Metric                    | Count | Percentage |
+|---------------------------|-------|------------|
+| **Total Test Cases**      | 21    | 100%       |
+| **Automated Tests**       | 21    | 100%       |
+| **Passing Tests**         | 14    | 67%        |
+| **Failing Tests**         | 5     | 24%        |
+| **Blocked/Ignored Tests** | 2     | 9%         |
+| **Bugs Found**            | 6     | -          |
 
-When - The Login button is clicked
+---
 
-Then - The error markers are displayed by user name and/or password entries
+## Test Results by Feature
 
-#### Scenario 3 - User login succeed (credentials provided below)
+### Login Functionality (11 tests)
 
-Given - The user provided correct credentials
+| Test ID       | Test Name                                      | Status  | Bug ID  |
+|---------------|------------------------------------------------|---------|---------|
+| TC-LOGIN-001  | Login screen displayed on first launch         | ✅ PASS  | -       |
+| TC-LOGIN-002a | Login failed with wrong username               | ❌ FAIL  | BUG-003 |
+| TC-LOGIN-002b | Login failed with wrong password               | ❌ FAIL  | BUG-003 |
+| TC-LOGIN-002c | Login failed with both wrong                   | ❌ FAIL  | BUG-003 |
+| TC-LOGIN-002d | Invalid credentials should show error message  | ✅ PASS  | -       |
+| TC-LOGIN-003  | Login succeed with valid credentials           | ✅ PASS  | -       |
+| TC-LOGIN-004  | User stays logged on subsequent launch         | ✅ PASS  | BUG-005 |
+| TC-LOGIN-005  | Login with empty credentials                   | ❌ FAIL  | BUG-001 |
+| TC-LOGIN-006  | Error clears on retry with valid credentials   | ✅ PASS  | -       |
+| TC-LOGIN-007  | LoginButton is disabled when credentials empty | IGNORED | BUG-001 |
+| TC-LOGIN-008  | Error message is cleared when user edits field | IGNORED | BUG-004 |
 
-When - Login button is clicked
+**Login Tests: 5 Passed, 4 Failed, 2 Ignored**
 
-Then - User is taken to the discover profiles screen
+---
 
-#### Scenario 4 - User opens app next time (when previously logged in)
+### Profiles Functionality (10 tests)
 
-Given - The user opens app next time (when previously logged in)
+| Test ID          | Test Name                      | Status | Bug ID  |
+|------------------|--------------------------------|--------|---------|
+| TC-PROFILES-001  | Profiles loaded with internet  | ✅ PASS | -       |
+| TC-PROFILES-002  | Profiles fail without internet | ❌ FAIL | BUG-006 |
+| TC-PROFILES-003  | Liking profiles                | ✅ PASS | -       |
+| TC-PROFILES-003a | Liking only five profiles      | ✅ PASS | -       |
+| TC-PROFILES-003b | Passing only five profiles     | ✅ PASS | -       |
+| TC-PROFILES-003c | Mixed likes and passes case 1  | ✅ PASS | -       |
+| TC-PROFILES-003d | Mixed likes and passes case 2  | ✅ PASS | -       |
+| TC-PROFILES-003e | Mixed likes and passes case 3  | ✅ PASS | -       |
+| TC-PROFILES-004  | Reset deck after completion    | ✅ PASS | -       |
+| TC-PROFILES-005  | Logout from profile screen     | ✅ PASS | -       |
 
-Then - User is taken straight to the discover screen
+**Profiles Tests: 9 Passed, 1 Failed**
 
- ##
+---
 
-### 2 - As a user I want to like dating profiles
+## Bugs Summary
 
-#### Scenario 1 - Profiles are loaded
+### Critical/High Priority (2 bugs)
+- **BUG-002:** Missing Test Tags on UI Elements (High/P1) (Fixed in submission)
+- **BUG-006:** Network error handling incomplete (High/P1)
 
-Given - The user successfully logged in to the app
+### Medium Priority (3 bugs)
+- **BUG-001:** Login button enabled with empty fields (Medium/P2)
+- **BUG-003:** Error indicators not clear (Medium/P2)
+- **BUG-005:** Session Persistence Is Not Accurately Implemented (Medium/P1)
 
-When - There is internet connection
+### Low Priority (1 bug)
+- **BUG-004:** Error Message Doesn't Clear on Field Edit (Low/P3)
 
-Then - Profiles are displayed
+---
 
-#### Scenario 2 - Failed to Profiles
+## Test Coverage
 
-Given - The user successfully logged in to the app
+### Requirements Coverage
 
-When - There is no internet connection
+| Requirement     | Scenario                         | Test Coverage | Status |
+|-----------------|----------------------------------|---------------|--------|
+| **1. Login**    |                                  |               |        |
+|                 | Scenario 1: Display login screen | ✅ Automated   | PASS   |
+|                 | Scenario 2: Login failed         | ✅ Automated   | FAIL   |
+|                 | Scenario 3: Login succeed        | ✅ Automated   | PASS   |
+|                 | Scenario 4: Persistent login     | ✅ Automated   | PASS   |
+| **2. Profiles** |                                  |               |        |
+|                 | Scenario 1: Profiles loaded      | ✅ Automated   | PASS   |
+|                 | Scenario 2: Failed to load       | ✅ Automated   | FAIL   |
+|                 | Scenario 3: Liking profiles      | ✅ Automated   | PASS   |
 
-Then - “Failed to profiles” error message is displayed with a Retry button
+**Requirements Coverage: 7/7 scenarios covered (100%)**
+**Pass Rate: 5/7 scenarios passing (71%)**
 
-#### Scenario 3 - liking profiles
+---
 
-Given - The dating profiles are successfully loaded on the screen
+## Test Approach
 
-When - The user likes one or more of the profiles
+### Automation Framework
+- **Tool:** Jetpack Compose UI Test
+- **Pattern:** Robot Pattern (Page Object Model)
+- **DI:** Hilt for dependency injection
+- **Network Testing:** UiAutomator shell commands
+- **Localization:** Test tags (locale-independent)
 
-Then - after 5 lkes/passes, the user should see the correct number of profiles liked
+### Why Jetpack Compose Test?
+- **Native Integration:** Specifically designed for Compose UI components
+- **Semantic-First Approach:** Tests interact with UI semantics rather than implementation details
+- **Maintainability:** More resilient to UI changes compared to traditional testing frameworks
+- **Performance:** Faster execution and better resource utilization
+- **Google Recommended:** Official testing framework for Compose applications
 
-#### Login credentials:
-#### user: user
-#### password: password
+### Abstraction Layer (Robot Pattern)
+Instead of writing tests like this:
+```kotlin
+composeTestRule.onNodeWithTag("username_field").performTextInput("user")
+composeTestRule.onNodeWithTag("password_field").performTextInput("password")
+composeTestRule.onNodeWithTag("login_button").performClick()
+```
 
-##
+We use Robot Pattern:
+```kotlin
+loginRobot
+    .loginWith("user", "password")
+```
 
-We expect that these functions will be tested both manually and automatically by you.
+**Benefits:**
+- Cleaner, more readable tests
+- Reusable across multiple test cases
+- Easy to maintain (UI changes only affect robots)
+- Tests read like user stories
 
-### Manual tests - We expect that any bugs will be reported in clear form
+---
 
-### Automated tests - Using jetpack compose test or any other tool of your choosing (explain why)
+## 🌍 Localization Testing
 
-* At Muzz we love clean code so please try to write your tests neatly.
+All tests are **locale-independent** using:
+- `testTag()` modifiers instead of text matching
+- `contentDescription` for semantic elements
+- No hardcoded string matching
 
-* It’s not mandatory but using an additional abstraction level for your tests (like POM or your own framework to facilitate writing tests) will be very much appreciated
-
-* As a note, we won't consider any automation task submission created with a test recorder.
-
-* Tests should pass even if device locale is changed i.e. tests in French
-
-At Muzz we highly appreciate good communication at all times. If you have any questions, please don’t hesitate to ask us :)
-
-### Next Steps
-Once we have received your test along with any other documentation which you feel is necessary for your submission, we will review it. If we like what we see, we'll invite you into our office for
-a face to face discussion where we’ll ask you to go through your test, explaining any decisions that you've made.
-
-## Good luck!
+**

@@ -225,7 +225,7 @@ Add session management:
 
 ---
 
-## BUG-006: Network Error Handling May Be Missing
+## BUG-006: Network Error Handling Is Missing
 
 **Severity:** High
 
