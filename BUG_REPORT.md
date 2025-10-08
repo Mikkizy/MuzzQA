@@ -1,8 +1,11 @@
 # Muzz Dating App - Bug Report
 
 **Tested By:** Miracle Ukaka
+
 **Date:** 2025-10-08
+
 **App Version:** Version 1.0.0
+
 **Test Environment:** Samsung Galaxy A54 (Android 15)
 
 ---
@@ -10,7 +13,9 @@
 ## BUG-001: Login Button Enabled with Empty Credentials
 
 **Severity:** Medium
+
 **Priority:** P2
+
 **Status:** Open
 
 ### Description
@@ -53,7 +58,7 @@ Button(
 
 ### Screenshots
 
-<img src="screenshots/Screenshot_20251007_175535_Muzz.jpg" width="649" alt="Screenshot showing enabled login button with empty fields">
+<img src="screenshots/Screenshot_20251007_175535_Muzz.jpg" width="200" alt="Screenshot showing enabled login button with empty fields">
 
 
 ## BUG-002: Missing Test Tags on UI Elements
@@ -155,7 +160,7 @@ Error message persists until successful login or app restart.
 - Minor visual clutter
 
 **Screenshots:**
-<img src="screenshots/Screenshot_20251008_172350_Muzz.jpg" width="649" alt="Screenshot showing persistent error while editing">
+<img src="screenshots/Screenshot_20251008_172350_Muzz.jpg" width="200" alt="Screenshot showing persistent error while editing">
 
 **Proposed Fix:**
 Add side effect to clear error on text change:
