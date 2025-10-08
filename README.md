@@ -97,6 +97,7 @@
 |                 | Scenario 3: Liking profiles      | ✅ Automated   | PASS   |
 
 **Requirements Coverage: 7/7 scenarios covered (100%)**
+
 **Pass Rate: 5/7 scenarios passing (71%)**
 
 ---
@@ -139,11 +140,10 @@ loginRobot
 
 ---
 
-## 🌍 Localization Testing
+## Localization Testing
 
 All tests are **locale-independent** using:
 - `testTag()` modifiers instead of text matching
 - `contentDescription` for semantic elements
 - No hardcoded string matching
 
-**
