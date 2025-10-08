@@ -174,38 +174,6 @@ class LoginFlowTest {
             .assertProfilesScreenIsDisplayed()
     }
 
-
-
-    /**
-     * TEST CURRENTLY IGNORED - BUG-002
-     *
-     * BUG: Login button is enabled even with empty credentials
-     * EXPECTED: Button should be disabled when fields are empty
-     * ACTUAL: Button is always enabled
-     * SEVERITY: Medium
-     *
-     * This test documents the expected behavior and will pass once bug is fixed.
-     */
-    @Test
-    @Ignore("BUG-002: Login button always enabled - see BugReport.md")
-    fun loginButton_IsDisabled_WhenCredentialsEmpty() {
-        loginRobot
-            .waitForLoginScreenToLoad()
-            // Fields are empty by default
-            .assertLoginButtonIsDisabled()
-    }
-
-    @Test
-    @Ignore("BUG-004: Error not cleared on field edit - see BugReport.md")
-    fun errorMessage_IsCleared_WhenUserEditsField() {
-        loginRobot
-            .waitForLoginScreenToLoad()
-            .loginWith(INVALID_USERNAME, VALID_PASSWORD)
-            .assertErrorMessageIsDisplayed()
-            .enterUsername("u") // Start typing
-            .assertNoErrorsDisplayed() // This will FAIL - error still there
-    }
-
     /**
      * TEST ID: TC-LOGIN-005
      * Additional test: Login with empty credentials
@@ -235,6 +203,43 @@ class LoginFlowTest {
         profilesRobot
             .waitForProfilesToLoad()
             .assertProfilesScreenIsDisplayed()
+    }
+
+    /**
+     * TEST ID: TC-LOGIN-007
+     * TEST CURRENTLY IGNORED - BUG-002
+     *
+     * BUG: Login button is enabled even with empty credentials
+     * EXPECTED: Button should be disabled when fields are empty
+     * ACTUAL: Button is always enabled
+     * SEVERITY: Medium
+     *
+     * This test documents the expected behavior and will pass once bug is fixed.
+     */
+    @Test
+    @Ignore("BUG-002: Login button always enabled - see BugReport.md")
+    fun loginButton_IsDisabled_WhenCredentialsEmpty() {
+        loginRobot
+            .waitForLoginScreenToLoad()
+            // Fields are empty by default
+            .assertLoginButtonIsDisabled()
+    }
+
+    /**
+     * TEST ID: TC-LOGIN-008
+     * TEST CURRENTLY IGNORED - BUG-004
+     *
+     * BUG: Error not cleared on field edit
+     */
+    @Test
+    @Ignore("BUG-004: Error not cleared on field edit - see BugReport.md")
+    fun errorMessage_IsCleared_WhenUserEditsField() {
+        loginRobot
+            .waitForLoginScreenToLoad()
+            .loginWith(INVALID_USERNAME, VALID_PASSWORD)
+            .assertErrorMessageIsDisplayed()
+            .enterUsername("u") // Start typing
+            .assertNoErrorsDisplayed()
     }
 
     private fun clearAppData() {
