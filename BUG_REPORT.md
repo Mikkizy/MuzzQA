@@ -64,7 +64,9 @@ Button(
 ## BUG-002: Missing Test Tags on UI Elements
 
 **Severity:** High (for testing)
+
 **Priority:** P1
+
 **Status:** Fixed in submitted solution
 
 ### Description
@@ -94,7 +96,9 @@ Several UI elements lack test tags (`testTag()` modifier), making automated test
 ## BUG-003: Error Indicators Not Visually Clear
 
 **Severity:** Medium
+
 **Priority:** P2
+
 **Status:** Open
 
 ### Description
@@ -134,9 +138,9 @@ if (usernameError) {
 
 ## BUG-004: Error Message Doesn't Clear on Field Edit
 
-### Severity: Low (Minor UX Issue)
-### Priority: P3 (Future enhancement)
-### Status: Open
+#### Severity: Low (Minor UX Issue)
+#### Priority: P3 (Future enhancement)
+#### Status: Open
 
 **Description:**
 After a failed login attempt, the error message remains visible even when the user starts editing the fields to retry.
@@ -160,6 +164,7 @@ Error message persists until successful login or app restart.
 - Minor visual clutter
 
 **Screenshots:**
+
 <img src="screenshots/Screenshot_20251008_172350_Muzz.jpg" width="200" alt="Screenshot showing persistent error while editing">
 
 **Proposed Fix:**
@@ -187,8 +192,10 @@ Currently ignored with `@Ignore("BUG-004")`
 ## BUG-005: Session Persistence Is Not Completely Implemented
 
 **Severity:** High
+
 **Priority:** P1
-**Status:** To Be Verified
+
+**Status:** Open
 
 ### Description
 Scenario 4 from “As a user I want to log in to the app” requirements states: "User opens app next time (when previously logged in), user is taken straight to the discover screen." This is not implemented completely. However, it only works on activity recreation, not when the application is completely killed. Hence, the test passes but still counts as a bug from manual testing, if application is completely terminated.
@@ -221,7 +228,9 @@ Add session management:
 ## BUG-006: Network Error Handling May Be Missing
 
 **Severity:** High
+
 **Priority:** P1
+
 **Status:** Open
 
 ### Description
@@ -252,13 +261,15 @@ Scenario 2 from requirements states profiles should show error with retry button
 
 | Bug ID | Severity | Priority | Status | Test Coverage |
 |--------|----------|----------|--------|---------------|
-| BUG-001 | Medium | P2 | Open | ✅ Automated |
-| BUG-002 | High | P1 | Fixed | ✅ Automated |
-| BUG-003 | Medium | P2 | Open | ✅ Automated |
-| BUG-004 | High | P1 | To Verify | ✅ Automated |
-| BUG-005 | High | P1 | To Verify | ✅ Automated |
-| BUG-006 | Medium | P2 | To Verify | ✅ Automated |
+| BUG-001 | Medium   | P2       | Open   | ✅ Automated |
+| BUG-002 | High     | P1       | Fixed  | ✅ Automated |
+| BUG-003 | Medium   | P2       | Open   | ✅ Automated |
+| BUG-004 | Low      | P3       | Open   | ✅ Automated |
+| BUG-005 | Medium   | P1       | Open   | ✅ Automated |
+| BUG-006 | High     | P2       | Open   | ✅ Automated |
 
 **Total Bugs Found:** 6
+
 **Automated Test Coverage:** 100%
+
 **Manual Verification Required:** 3 bugs
